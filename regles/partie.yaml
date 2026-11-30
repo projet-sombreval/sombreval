@@ -12,9 +12,9 @@
 # 10 secondes, c'est court exprès : en classe, on ne peut pas attendre trois
 # minutes qu'un vote se termine. Pour une vraie partie, mets 60 et 180.
 durees:
-  decouverte_du_role: 8
-  nuit: 10
-  jour: 10
+  decouverte_du_role: 50
+  nuit: 180
+  jour: 90
 
 # Combien de joueurs dans une partie. Doit correspondre à une composition
 # de regles/roles.yaml.
@@ -27,4 +27,4 @@ delai_entre_les_arrivees: 1.2
 # Pour répéter la démonstration : le rôle donné à celui qui ouvre la partie.
 # Laisse vide (null) pour un tirage au sort honnête — c'est ce qu'il faut
 # pour une vraie partie.
-role_du_createur: enqueteur
+role_du_createur: null
