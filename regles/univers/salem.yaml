@@ -10,7 +10,9 @@ disponible: false
 
 titre: Salem
 annee: 1692
-sous_titre: Le village accuse, le tribunal écoute.
+sous_titre: presentation: >-
+  La première phrase de ton carnet.
+  La deuxième. La troisième si tu en as.
 # ── À TOI ─────────────────────────────────────────────
 # 1. La présentation de ton monde : deux ou trois phrases,
 #    reprises du carnet d'univers rendu le 19 octobre.
