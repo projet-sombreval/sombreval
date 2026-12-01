@@ -10,17 +10,15 @@ disponible: true
 
 titre: Les Secrets de Sombreval
 annee: 1348
-sous_titre: Que la grâce de Notre Sir vous protège
-du mal..
-# ── À TOI ─────────────────────────────────────────────
-# presentation: >-
- Automne 1848: Des morts mystérieuses et pertes de bétails inexpliquées frappent le village de
-Sombreval et ses alentours.
+sous_titre: Que la grâce de Notre Sir vous protège du mal..
+presentation: >-
+  Automne 1848: Des morts mystérieuses et pertes de bétails inexpliquées frappent le village de
+  Sombreval et ses alentours.
   Dans les ruelles sombres, désertes, et jusqu’à l’orée des bois, les
-murmures d’une menace inconnue se propagent.
-. Parviendrez vous à trouver la vérité derrière ce
-mystère avant que le village entier ne succombe à ses peurs?
-#
+  murmures d’une menace inconnue se propagent.
+  . Parviendrez vous à trouver la vérité derrière ce
+  mystère avant que le village entier ne succombe à ses peurs?
+# ── À TOI ─────────────────────────────────────────────
 # Pas de troisième ligne ici : Sombreval est déjà allumé.
 # ──────────────────────────────────────────────────────
 # Ces couleurs deviennent des variables CSS dans la page.
