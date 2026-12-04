@@ -56,8 +56,13 @@ function remplir(modele, valeur, trou = "{numero}") {
 function texteEcrit(vue, cle, valeur, trou) {
   let rendu = vue.univers.textes[cle];
   if (valeur !== undefined) rendu = remplir(rendu, valeur, trou);
-  rendu = echapper(rendu);
-  return (vue.univers.a_ecrire || []).includes("textes." + cle)
+  return signale(vue, "textes." + cle, echapper(rendu));
+}
+
+// Le même signal pour une clé hors de `textes` (la présentation du monde).
+// `chemin` est le nom que le serveur donne dans `a_ecrire`.
+function signale(vue, chemin, rendu) {
+  return (vue.univers.a_ecrire || []).includes(chemin)
     ? `<span class="a-ecrire">${rendu}</span>`
     : rendu;
 }
@@ -300,7 +305,7 @@ function ecranSalleDAttente(vue) {
   dessiner(`
     <h1>${echapper(vue.univers.titre)}</h1>
     <p class="sous-titre">${vue.univers.annee} — ${echapper(vue.univers.sous_titre)}</p>
-    <p class="consigne">${echapper(vue.univers.presentation)}</p>
+    <p class="consigne">${signale(vue, "presentation", echapper(vue.univers.presentation))}</p>
 
     <h2>${texteEcrit(vue, "attente_titre")}</h2>
     <p>${texteEcrit(vue, "attente_consigne")}</p>
