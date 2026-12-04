@@ -1,26 +1,26 @@
-# Salem, 1692. Univers annoncé mais pas encore écrit : « disponible: false »
-# suffit pour que l'écran de choix l'affiche en « bientôt » et refuse de
-# lancer une partie.
+# Salem, 1693. Titre, année, sous-titre et présentation viennent du carnet
+# d'univers de l'atelier Salem, section 6 : « ce qui part dans le jeu dès
+# cette semaine ».
 #
-# Pour l'ouvrir, il faudra recopier la structure de sombreval.yaml et rien
-# d'autre : le moteur ne change pas.
+# Le moteur ne change pas : ce qui manque encore ici (les couleurs, les noms
+# des rôles) est remplacé par une valeur d'attente.
 
 nom: salem
-disponible: false
+disponible: true
 
 titre: Salem
-annee: 1692
-sous_titre: Le village accuse, le tribunal écoute.
+annee: 1693
+sous_titre: Village maudit
+presentation: >-
+  Dans les pénombres de Salem, une malédiction millénaire s'éveille dès la
+  nuit tombée. Entre soupçons, méfiance et accusation, trouver un coupable ne
+  sera pas chose aisée. Seuls les plus courageux d'entre vous auront le
+  privilège d'enquêter. Plongez dans l'univers de Salem… si vous l'osez.
 # ── À TOI ─────────────────────────────────────────────
-# 1. La présentation de ton monde : deux ou trois phrases,
-#    reprises du carnet d'univers rendu le 19 octobre.
-# 2. Plus tard : les sept couleurs, confirmées par ton
-#    atelier. Les sept NOMS sont imposés : tu ne changes
-#    que les valeurs.
-# 3. Quand la présentation est écrite : disponible: true
-#    Les couleurs viendront quand ton atelier les aura
-#    confirmées — ton monde s'affiche en gris jusqu'au
-#    4 janvier, et c'est prévu.
+# Ton monde est ouvert. Il reste les sept couleurs,
+# confirmées par ton atelier. Les sept NOMS sont imposés :
+# tu ne changes que les valeurs. Ton monde s'affiche en
+# gris jusqu'au 4 janvier, et c'est prévu.
 #
 # Tant qu'une clé manque, le jeu la remplace par une valeur
 # d'attente et l'écran l'affiche en « à écrire ». Ton monde

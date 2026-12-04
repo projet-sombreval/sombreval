@@ -1,21 +1,20 @@
-# Sérénissime, 1487. Univers annoncé mais pas encore écrit.
-# Voir regles/univers/salem.yaml.
+# Sérénissime, 1487. Ouvert sans présentation, à dessein : tant que le carnet
+# d'univers n'est pas écrit, le jeu affiche une valeur d'attente marquée
+# « à écrire ».
 
 nom: serenissime
-disponible: false
+disponible: true
 
 titre: Sérénissime
 annee: 1487
 sous_titre: Venise complote derrière ses masques.
 # ── À TOI ─────────────────────────────────────────────
+# Ton monde est déjà ouvert : il attend sa présentation.
 # 1. La présentation de ton monde : deux ou trois phrases,
-#    reprises du carnet d'univers rendu le 19 octobre.
+#    reprises de ton carnet d'univers.
 # 2. Plus tard : les sept couleurs, confirmées par ton
 #    atelier. Les sept NOMS sont imposés : tu ne changes
-#    que les valeurs.
-# 3. Quand la présentation est écrite : disponible: true
-#    Les couleurs viendront quand ton atelier les aura
-#    confirmées — ton monde s'affiche en gris jusqu'au
+#    que les valeurs. Ton monde s'affiche en gris jusqu'au
 #    4 janvier, et c'est prévu.
 #
 # Tant qu'une clé manque, le jeu la remplace par une valeur
