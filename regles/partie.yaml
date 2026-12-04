@@ -9,12 +9,24 @@
 # ──────────────────────────────────────────────────────
 
 # Durée de chaque phase, en secondes.
-# 10 secondes, c'est court exprès : en classe, on ne peut pas attendre trois
-# minutes qu'un vote se termine. Pour une vraie partie, mets 60 et 180.
+#
+# Durées pour jouer SEULE avec les automates, le temps de voir son écran :
+# une partie entière dure 3 min 50 en médiane, et 95 % des parties tiennent
+# en 5 min 30 (mesuré sur 300 parties simulées). Une phase dure toujours
+# sa durée entière, même quand tout le monde a déjà joué.
+# Les 50 secondes de la carte de rôle sont celles mesurées le 30 novembre.
 durees:
   decouverte_du_role: 50
-  nuit: 180
-  jour: 90
+  nuit: 40
+  jour: 30
+
+# Durées pour de vraies joueuses, proposées le 30 novembre, à régler en
+# séance le 18 janvier :
+#
+# durees:
+#   decouverte_du_role: 50
+#   nuit: 180
+#   jour: 90
 
 # Combien de joueurs dans une partie. Doit correspondre à une composition
 # de regles/roles.yaml.
