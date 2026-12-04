@@ -326,6 +326,21 @@ button:disabled {
    donc rien à chercher : tu n'écris que le style.
    ────────────────────────────────────────────────────── */
 
+/* Écrit le 4 décembre à la place de l'équipe, pour que les trous se
+   comptent le 14. Elle reste à vous : améliorez-la en la voyant à l'œuvre.
+
+   Aucune couleur en dur : currentColor reprend celle du texte, donc la
+   règle marche dans les trois mondes. Ce qui la signale tient sans la
+   couleur — l'italique et le pointillé.
+
+   L'opacité est à 0,95 et pas plus bas : les sous-titres et les titres de
+   section sont déjà pâles (--encre-pale, 5,03:1 dans Sombreval). À 0,95 ils
+   restent à 4,54:1, au-dessus du seuil de 4,5:1 ; à 0,9 ils tomberaient à
+   4,11:1. */
 .a-ecrire {
-  /* À TOI */
+  font-style: italic;
+  opacity: 0.95;
+  text-decoration: underline dotted currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }

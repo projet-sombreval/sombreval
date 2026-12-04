@@ -88,7 +88,16 @@ button:disabled {
   border-color: var(--bordure);
 }
 
-.choisi {
+/* Le bouton choisi garde son fond clair — c'est ce qui dit qu'il est
+   choisi — et son texte passe en encre. Le :hover est dans la même règle :
+   sans lui, le survol (button:hover, plus haut) reprenait la main et le
+   bouton choisi redevenait un bouton ordinaire.
+   --encre sur --accent-clair : 5,86:1 dans les gris. Sombreval : 3,71:1,
+   sous le seuil de 4,5:1 — demandé à l'atelier Sombreval avec la
+   confirmation des couleurs du 14 décembre. */
+.choisi,
+.choisi:hover {
+  color: var(--encre);
   background: var(--accent-clair);
   border-color: var(--encre);
 }
