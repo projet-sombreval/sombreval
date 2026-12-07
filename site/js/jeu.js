@@ -372,6 +372,9 @@ function ecranVillageQuiDort(vue) {
     <p class="sous-titre">${texteEcrit(vue, "nuit_numero", vue.numero_de_nuit)}</p>
     ${consigne(vue)}
 
+    <h2>Ce qui s'est passé</h2>
+    ${journal(vue)}
+
     ${cibles.length ? `<ul class="choix">${boutonsDeCible(vue, cibles)}</ul>` : ""}
     ${vue.mon_choix ? `<p class="patiente">${texteEcrit(vue, "nuit_choix_fait")}</p>` : ""}
     ${choixDesAllies(vue)}
