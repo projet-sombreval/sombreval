@@ -178,7 +178,7 @@ function ecranChoixDeLUnivers() {
     <li class="monde monde-${univers.nom}${univers.disponible ? "" : " monde-ferme"}">
       <img src="images/porte-${univers.nom}.png"
            alt="La porte de ${echapper(univers.titre)}">
-      <span class="phrase">${echapper(univers.titre)}<br>${univers.disponible
+      <span class="phrase">${echapper(univers.titre)} ${univers.annee}<br>${univers.disponible
         ? echapper(univers.sous_titre)
         : "bientôt"}</span>
       <button type="button" onclick="creerLaPartie('${univers.nom}')"
