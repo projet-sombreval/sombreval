@@ -359,7 +359,8 @@ function ecranDecouverteDuRole(vue) {
       <p class="role-pouvoir">${echapper(vue.moi.role.pouvoir)}</p>
     </div>
     <p class="consigne">${texteEcrit(vue, "decouverte_consigne")}</p>
-    ${minuterie(vue)}
+    ${annonceDeLaComposition(vue)}
+${minuterie(vue)}
   `);
 }
 
