@@ -178,7 +178,7 @@ function ecranChoixDeLUnivers() {
     <li class="monde monde-${univers.nom}${univers.disponible ? "" : " monde-ferme"}">
       <img src="images/porte-${univers.nom}.png"
            alt="La porte de ${echapper(univers.titre)}">
-      <span class="phrase">${echapper(univers.titre)} ${univers.annee}<br>${univers.disponible
+      <span class="phrase">${echapper(univers.titre)}<br>${univers.disponible
         ? echapper(univers.sous_titre)
         : "bientôt"}</span>
       <button type="button" onclick="creerLaPartie('${univers.nom}')"
@@ -359,8 +359,7 @@ function ecranDecouverteDuRole(vue) {
       <p class="role-pouvoir">${echapper(vue.moi.role.pouvoir)}</p>
     </div>
     <p class="consigne">${texteEcrit(vue, "decouverte_consigne")}</p>
-    ${annonceDeLaComposition(vue)}
-${minuterie(vue)}
+    ${minuterie(vue)}
   `);
 }
 
@@ -371,9 +370,6 @@ function ecranVillageQuiDort(vue) {
     <h1>${texteEcrit(vue, "nuit_titre")}</h1>
     <p class="sous-titre">${texteEcrit(vue, "nuit_numero", vue.numero_de_nuit)}</p>
     ${consigne(vue)}
-
-    <h2>Ce qui s'est passé</h2>
-    ${journal(vue)}
 
     ${cibles.length ? `<ul class="choix">${boutonsDeCible(vue, cibles)}</ul>` : ""}
     ${vue.mon_choix ? `<p class="patiente">${texteEcrit(vue, "nuit_choix_fait")}</p>` : ""}
@@ -464,6 +460,9 @@ function ecranFinal(vue) {
     <h1>${echapper(vue.resultat.camp)}</h1>
     <p class="sous-titre">${echapper(vue.resultat.texte)}</p>
 
+    <p class="consigne">Nuits jouées :
+      ${vue.numero_de_nuit}</p>
+  
     <h2>Qui était qui</h2>
     <ul class="village">
       ${vue.joueurs.map((joueur, rang) => `<li>${joueurCliquable(joueur)}
