@@ -190,6 +190,38 @@ class TestUnUniversIncomplet(unittest.TestCase):
         self.assertIs(self._couleurs_ecrites(couleurs=None), False)
         self.assertIs(self._couleurs_ecrites(couleurs=sept | {"accent": None}), False)
 
+    def test_ecrit_couleurs_et_a_ecrire_disent_la_meme_chose(self):
+        """Deux mécanismes répondent à la même question : on les verrouille.
+
+        `ecrit.couleurs` est faux dès qu'un chemin « couleurs.* » figure dans
+        `a_ecrire`, et vrai sinon. S'ils divergeaient, deux écrans du jeu se
+        contrediraient sans que rien ne le signale.
+
+        ⚠️ LE SEUL ENDROIT OÙ ILS NE SE RECOUVRENT PAS, et il est hors de ce
+        test exprès : une valeur laissée VIDE, que ce soit la rubrique
+        (« couleurs: » sans rien dessous) ou une couleur (« accent: »). Les
+        défauts ne la comblent pas : `a_ecrire` n'en dit rien, alors que
+        `ecrit.couleurs` répond faux. Ce cas est fixé par
+        test_l_ecran_des_mondes_sait_si_les_couleurs_sont_celles_du_monde.
+        """
+        sept = Configuration(self.dossier).defauts["couleurs"]
+        cas = {"aucune": {}, "rubrique absente": None, "les sept": sept}
+        for nom in sept:
+            cas[f"toutes sauf {nom}"] = {n: v for n, v in sept.items() if n != nom}
+            cas[f"seulement {nom}"] = {nom: sept[nom]}
+
+        reponses = set()
+        for titre, couleurs in cas.items():
+            with self.subTest(couleurs=titre):
+                cles = {} if couleurs is None else {"couleurs": couleurs}
+                ecrit = self._couleurs_ecrites(**cles)
+                a_ecrire = Configuration(self.dossier).univers_choisi("vide")["a_ecrire"]
+                manque = any(c.startswith("couleurs.") for c in a_ecrire)
+                self.assertIs(ecrit, not manque)
+                reponses.add(ecrit)
+        # Les deux réponses ont été vues : le test ne compare pas du vide.
+        self.assertEqual(reponses, {True, False})
+
     def test_un_autre_trou_ne_change_rien_aux_couleurs(self):
         """Ce monde n'a écrit QUE ses couleurs : tout le reste manque."""
         sept = Configuration(self.dossier).defauts["couleurs"]
