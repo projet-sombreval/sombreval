@@ -12,7 +12,7 @@ import secrets
 import time
 
 from jeu import automates, jour, phases, pouvoirs, vues
-from jeu.configuration import Configuration
+from jeu.configuration import Configuration, est_ecrit
 from jeu.erreurs import ErreurDeJeu
 from jeu.partie import Partie, ajouter_un_joueur
 
@@ -42,6 +42,10 @@ class Application:
                 # Les couleurs servent dès l'écran d'accueil : aucune n'est
                 # écrite dans la feuille de style.
                 "couleurs": univers.get("couleurs", {}),
+                # Pour chaque clé citée : le monde l'a-t-il écrite, ou est-ce
+                # une valeur d'attente ? L'écran teste `univers.ecrit.couleurs`.
+                # Une autre clé s'ajoute ici, sous le même nom que sa valeur.
+                "ecrit": {"couleurs": est_ecrit(univers, "couleurs")},
             }
             for univers in sorted(
                 self.configuration.univers.values(),

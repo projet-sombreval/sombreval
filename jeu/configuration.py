@@ -128,6 +128,28 @@ def _avec_les_defauts(defauts, univers, prefixe=""):
     return complet
 
 
+def est_ecrit(univers, cle):
+    """Vrai si le monde a écrit `cle` LUI-MÊME, en entier.
+
+    `a_ecrire` donne la liste des trous, chemin par chemin. Ici on répond à la
+    question que pose un écran : « cette valeur est-elle celle du monde, ou
+    une valeur d'attente ? » Pour un bloc comme `couleurs`, une seule feuille
+    comblée suffit à répondre non.
+
+    On regarde aussi la valeur : une ligne `couleurs:` laissée vide n'est pas
+    comblée par les défauts, donc absente de `a_ecrire`, sans être écrite.
+    """
+    comble = any(chemin == cle or chemin.startswith(cle + ".")
+                 for chemin in univers["a_ecrire"])
+    return not comble and _est_rempli(univers.get(cle))
+
+
+def _est_rempli(valeur):
+    if isinstance(valeur, dict):
+        return bool(valeur) and all(_est_rempli(v) for v in valeur.values())
+    return valeur not in (None, "", [])
+
+
 def _chemins(chemin, valeur):
     """Les feuilles d'une valeur comblée, en chemins pointés.
 
