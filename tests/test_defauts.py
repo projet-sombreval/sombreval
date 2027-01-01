@@ -170,6 +170,33 @@ class TestUnUniversIncomplet(unittest.TestCase):
         self.assertNotIn("presentation", a_ecrire)
         self.assertIn("textes.attente_titre", a_ecrire)
 
+    def _couleurs_ecrites(self, **cles):
+        """Ce que l'écran des mondes reçoit, pour un monde qui écrit `cles`."""
+        self._ecrire_univers(UNIVERS_NU | cles)
+        monde, = self._jeu().univers_proposes()
+        return monde["ecrit"]["couleurs"]
+
+    def test_l_ecran_des_mondes_sait_si_les_couleurs_sont_celles_du_monde(self):
+        sept = Configuration(self.dossier).defauts["couleurs"]
+        six = {nom: sept[nom] for nom in sept if nom != "accent"}
+
+        # Les sept, même égales aux gris d'attente : c'est le monde qui les a
+        # écrites. On ne compare aucune valeur.
+        self.assertIs(self._couleurs_ecrites(couleurs=sept), True)
+
+        self.assertIs(self._couleurs_ecrites(), False)
+        self.assertIs(self._couleurs_ecrites(couleurs=six), False)
+        # « couleurs: » sans rien dessous, puis une couleur laissée vide.
+        self.assertIs(self._couleurs_ecrites(couleurs=None), False)
+        self.assertIs(self._couleurs_ecrites(couleurs=sept | {"accent": None}), False)
+
+    def test_un_autre_trou_ne_change_rien_aux_couleurs(self):
+        """Ce monde n'a écrit QUE ses couleurs : tout le reste manque."""
+        sept = Configuration(self.dossier).defauts["couleurs"]
+        self.assertIs(self._couleurs_ecrites(couleurs=sept), True)
+        univers = Configuration(self.dossier).univers_choisi("vide")
+        self.assertIn("presentation", univers["a_ecrire"])
+
     def test_il_y_a_assez_de_pseudonymes_pour_la_plus_grande_partie(self):
         """Mesuré : un seul pseudonyme plafonne le village à deux joueurs.
 
